@@ -754,21 +754,29 @@ internal static class SmartAttributeTranslator
         [
             Get(storage, SmartAttributeType.CriticalWarning),
             Get(storage, SmartAttributeType.CompositeTemperature),
+            // Health Indicators
             Get(storage, SmartAttributeType.AvailableSpare, SensorType.Level, sensorStart++),
             Get(storage, SmartAttributeType.AvailableSpareThreshold, SensorType.Level, sensorStart++),
             Get(storage, SmartAttributeType.PercentageUsed, SensorType.Level, sensorStart++),
-            Get(storage, SmartAttributeType.HostDataRead),
-            Get(storage, SmartAttributeType.HostDataWritten),
-            Get(storage, SmartAttributeType.HostReadCommands),
-            Get(storage, SmartAttributeType.HostWriteCommands),
-            Get(storage, SmartAttributeType.ControllerBusyTime),
-            Get(storage, SmartAttributeType.PowerCycleCount),
-            Get(storage, SmartAttributeType.PowerOnHours),
-            Get(storage, SmartAttributeType.UnsafeShutdownCount),
-            Get(storage, SmartAttributeType.MediaAndDataIntegrityErrors),
-            Get(storage, SmartAttributeType.NumberOfErrorInformationLogEntries),
-            Get(storage, SmartAttributeType.WarningCompositeTemperatureTime),
-            Get(storage, SmartAttributeType.CriticalCompositeTemperatureTime),
+            // Data Transfer (GB)
+            Get(storage, SmartAttributeType.HostDataRead, SensorType.Data, sensorStart++),
+            Get(storage, SmartAttributeType.HostDataWritten, SensorType.Data, sensorStart++),
+            // I/O Commands (millions)
+            Get(storage, SmartAttributeType.HostReadCommands, SensorType.Data, sensorStart++),
+            Get(storage, SmartAttributeType.HostWriteCommands, SensorType.Data, sensorStart++),
+            // Time Metrics
+            Get(storage, SmartAttributeType.ControllerBusyTime, SensorType.TimeSpan, sensorStart++),
+            // Lifecycle Counters
+            Get(storage, SmartAttributeType.PowerCycleCount, SensorType.SmallData, sensorStart++),
+            Get(storage, SmartAttributeType.PowerOnHours, SensorType.TimeSpan, sensorStart++),
+            Get(storage, SmartAttributeType.UnsafeShutdownCount, SensorType.SmallData, sensorStart++),
+            // Error Tracking
+            Get(storage, SmartAttributeType.MediaAndDataIntegrityErrors, SensorType.SmallData, sensorStart++),
+            Get(storage, SmartAttributeType.NumberOfErrorInformationLogEntries, SensorType.SmallData, sensorStart++),
+            // Temperature History
+            Get(storage, SmartAttributeType.WarningCompositeTemperatureTime, SensorType.TimeSpan, sensorStart++),
+            Get(storage, SmartAttributeType.CriticalCompositeTemperatureTime, SensorType.TimeSpan, sensorStart++),
+            // Temperature Sensors (handled separately in StorageDevice)
             Get(storage, SmartAttributeType.TemperatureSensor1),
             Get(storage, SmartAttributeType.TemperatureSensor2),
             Get(storage, SmartAttributeType.TemperatureSensor3),
@@ -777,10 +785,11 @@ internal static class SmartAttributeTranslator
             Get(storage, SmartAttributeType.TemperatureSensor6),
             Get(storage, SmartAttributeType.TemperatureSensor7),
             Get(storage, SmartAttributeType.TemperatureSensor8),
-            Get(storage, SmartAttributeType.ThermalManagementTemperature1TransitionCount),
-            Get(storage, SmartAttributeType.ThermalManagementTemperature2TransitionCount),
-            Get(storage, SmartAttributeType.TotalTimeThermalManagementTemperature1),
-            Get(storage, SmartAttributeType.TotalTimeThermalManagementTemperature2),
+            // Thermal Management
+            Get(storage, SmartAttributeType.ThermalManagementTemperature1TransitionCount, SensorType.SmallData, sensorStart++),
+            Get(storage, SmartAttributeType.ThermalManagementTemperature2TransitionCount, SensorType.SmallData, sensorStart++),
+            Get(storage, SmartAttributeType.TotalTimeThermalManagementTemperature1, SensorType.TimeSpan, sensorStart++),
+            Get(storage, SmartAttributeType.TotalTimeThermalManagementTemperature2, SensorType.TimeSpan, sensorStart++),
         ];
     }
 
